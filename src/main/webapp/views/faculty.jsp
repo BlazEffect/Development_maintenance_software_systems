@@ -2,15 +2,6 @@
 pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ page import="com.blazeffect.persons.domain.Faculty"%>
-<%
-Faculty f1 = new Faculty(1L, "Факультет информационных технологий", "ФИТ", "Иванов И.И.", "+7 (495) 111-11-11");
-Faculty f2 = new Faculty(2L, "Экономический факультет", "ЭФ", "Петров П.П.", "+7 (495) 222-22-22");
-Faculty f3 = new Faculty(3L, "Юридический факультет", "ЮФ", "Сидоров С.С.", "+7 (495) 333-33-33");
-Faculty f4 = new Faculty(4L, "Факультет иностранных языков", "ФИЯ", "Кузнецова А.А.", "+7 (495) 444-44-44");
-Faculty[] faculties = new Faculty[]{f1, f2, f3, f4};
-int length = faculties.length;
-pageContext.setAttribute("faculties", faculties);
-%>
 <!DOCTYPE html>
 <html>
 <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">

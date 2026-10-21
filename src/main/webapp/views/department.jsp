@@ -1,23 +1,7 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ page import="com.blazeffect.persons.domain.Faculty"%>
 <%@ page import="com.blazeffect.persons.domain.Department"%>
-<%
-Faculty f1 = new Faculty(1L, "Факультет информационных технологий", "ФИТ", "Иванов И.И.", "+7 (495) 111-11-11");
-Faculty f2 = new Faculty(2L, "Экономический факультет", "ЭФ", "Петров П.П.", "+7 (495) 222-22-22");
-Faculty f3 = new Faculty(3L, "Юридический факультет", "ЮФ", "Сидоров С.С.", "+7 (495) 333-33-33");
-Faculty f4 = new Faculty(4L, "Факультет иностранных языков", "ФИЯ", "Кузнецова А.А.", "+7 (495) 444-44-44");
-Faculty[] faculties = new Faculty[]{f1, f2, f3, f4};
-pageContext.setAttribute("faculties", faculties);
-
-Department d1 = new Department(1L, "Кафедра программирования", "КП", "Смирнов С.С.", "+7 (495) 111-22-33", 1L, f1);
-Department d2 = new Department(2L, "Кафедра бухгалтерского учёта", "КБУ", "Волкова В.В.", "+7 (495) 222-33-44", 2L, f2);
-Department d3 = new Department(3L, "Кафедра гражданского права", "КГП", "Морозов М.М.", "+7 (495) 333-44-55", 3L, f3);
-Department d4 = new Department(4L, "Кафедра английского языка", "КАЯ", "Лебедева Л.Л.", "+7 (495) 444-55-66", 4L, f4);
-Department[] departments = new Department[]{d1, d2, d3, d4};
-pageContext.setAttribute("departments", departments);
-%>
 <!DOCTYPE html>
 <html>
 <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
