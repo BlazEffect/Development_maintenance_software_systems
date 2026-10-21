@@ -69,7 +69,7 @@ src="images/icon-delete.png"></a>
 class="col-sm-3 col-form-label">Название</label>
 <div class="col-sm-7">
 <input type="text" class="form-control"
-id="name" name="name" />
+id="inputName" name="inputName" />
 </div>
 </div>
 <div class="mb-3 row">
@@ -77,7 +77,7 @@ id="name" name="name" />
 class="col-sm-3 col-form-label">Сокращённое название</label>
 <div class="col-sm-7">
 <input type="text" class="form-control"
-id="shortName" name="shortName" />
+id="inputShortName" name="inputShortName" />
 </div>
 </div>
 <div class="mb-3 row">
@@ -85,7 +85,7 @@ id="shortName" name="shortName" />
 class="col-sm-3 col-form-label">Заведующий</label>
 <div class="col-sm-7">
 <input type="text" class="form-control"
-id="head" name="head" />
+id="inputHead" name="inputHead" />
 </div>
 </div>
 <div class="mb-3 row">
@@ -93,14 +93,14 @@ id="head" name="head" />
 class="col-sm-3 col-form-label">Телефон</label>
 <div class="col-sm-7">
 <input type="text" class="form-control"
-id="phone" name="phone" />
+id="inputPhone" name="inputPhone" />
 </div>
 </div>
 <div class="mb-3 row">
 <label for="faculty"
 class="col-sm-3 col-form-label">Факультет</label>
 <div class="col-sm-7">
-<select name="faculty" id="faculty" class="form-control">
+<select name="inputFacultyId" id="inputFacultyId" class="form-control">
 <option value="">Выберите факультет</option>
 <c:forEach var="faculty" items="${faculties}">
 <option value="${faculty.getId()}">

@@ -34,7 +34,7 @@ public class FacultyServlet extends HttpServlet {
 
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
-     *      response)
+     * response)
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -60,11 +60,44 @@ public class FacultyServlet extends HttpServlet {
 
     /**
      * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
-     *      response)
+     * response)
      */
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // TODO Auto-generated method stub
+
+        FacultyDbDAO dao = new FacultyDbDAO();
+
+        String name = request.getParameter("inputName");
+        String shortName = request.getParameter("inputShortName");
+        String dean = request.getParameter("inputDean");
+        String phone = request.getParameter("inputPhone");
+
+        if (isBlank(name) || isBlank(shortName)) {
+            request.setAttribute("error", "Название и сокращение обязательны");
+            doGet(request, response);
+            return;
+        }
+
+        Faculty newFaculty = new Faculty(
+                name.trim(),
+                shortName.trim(),
+                dean == null ? null : dean.trim(),
+                phone == null ? null : phone.trim()
+        );
+
+        try {
+            Long index = dao.insert(newFaculty);
+            System.out.println("Adding result: " + index);
+        } catch (DAOException e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Не удалось сохранить факультет: " + e.getMessage());
+        }
+
         doGet(request, response);
+    }
+
+    private static boolean isBlank(String s) {
+        return s == null || s.trim().isEmpty();
     }
 }

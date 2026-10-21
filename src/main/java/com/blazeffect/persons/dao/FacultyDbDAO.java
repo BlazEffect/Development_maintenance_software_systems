@@ -7,7 +7,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -109,7 +108,6 @@ public class FacultyDbDAO implements RepositoryDAO<Faculty> {
             while (rs.next()) {
                 list.add(fillFaculty(rs));
             }
-            rs.close();
         } catch (Exception e) {
             throw new DAOException(e);
         }
@@ -127,19 +125,6 @@ public class FacultyDbDAO implements RepositoryDAO<Faculty> {
     }
 
     public Faculty FindById(Long id, List<Faculty> faculties) {
-        if (faculties != null) {
-            for (Faculty f : faculties) {
-                if ((f.getId()).equals(id)) {
-                    return f;
-                }
-            }
-        } else {
-            return null;
-        }
-        return null;
-    }
-
-    private Faculty FindById(Long id, ArrayList<Faculty> faculties) {
         if (faculties != null) {
             for (Faculty f : faculties) {
                 if ((f.getId()).equals(id)) {

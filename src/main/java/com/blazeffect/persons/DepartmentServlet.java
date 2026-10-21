@@ -61,9 +61,63 @@ public class DepartmentServlet extends HttpServlet {
         }
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // TODO Auto-generated method stub
+
+        DepartmentDbDAO dao = new DepartmentDbDAO();
+        FacultyDbDAO daoFaculty = new FacultyDbDAO();
+
+        String name = request.getParameter("inputName");
+        String shortName = request.getParameter("inputShortName");
+        String head = request.getParameter("inputHead");
+        String phone = request.getParameter("inputPhone");
+        String idFacultyStr = request.getParameter("inputFacultyId"); // из <select>
+
+        if (isBlank(name) || isBlank(shortName) || isBlank(idFacultyStr)) {
+            request.setAttribute("error", "Название, сокращение и факультет обязательны");
+            doGet(request, response);
+            return;
+        }
+
+        Long idFaculty;
+        try {
+            idFaculty = Long.valueOf(idFacultyStr);
+        } catch (NumberFormatException e) {
+            request.setAttribute("error", "Некорректный идентификатор факультета");
+            doGet(request, response);
+            return;
+        }
+
+        try {
+            Faculty faculty = daoFaculty.findById(idFaculty);
+            if (faculty == null) {
+                request.setAttribute("error", "Факультет с id=" + idFaculty + " не найден");
+                doGet(request, response);
+                return;
+            }
+
+            Department newDepartment = new Department(
+                    name.trim(),
+                    shortName.trim(),
+                    head == null ? null : head.trim(),
+                    phone == null ? null : phone.trim(),
+                    idFaculty,
+                    faculty
+            );
+
+            Long index = dao.insert(newDepartment);
+            System.out.println("Adding result: " + index);
+
+        } catch (DAOException e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Не удалось сохранить кафедру: " + e.getMessage());
+        }
+
         doGet(request, response);
+    }
+
+    private static boolean isBlank(String s) {
+        return s == null || s.trim().isEmpty();
     }
 }
