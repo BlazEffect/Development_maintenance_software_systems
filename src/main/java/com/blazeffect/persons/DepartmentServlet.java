@@ -1,5 +1,6 @@
 package com.blazeffect.persons;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -32,9 +33,8 @@ public class DepartmentServlet extends HttpServlet {
                          HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("text/html");
 
-        try (PrintWriter writer = response.getWriter()) {
-            writer.println("<h2>Привет DepartmentServlet</h2>");
-        }
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/views/department.jsp");
+        dispatcher.forward(request, response);
     }
 
     /**
