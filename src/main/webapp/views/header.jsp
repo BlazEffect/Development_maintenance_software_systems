@@ -14,7 +14,7 @@
  <a class="navbar-brand" href="#">
  <img src="images/employees.png" alt=height="80" >
  </a>
- <h2>Управление персоналом</h2>
+ <h2>Управление факультетами и кафедрами</h2>
  </div>
  </nav>
  <!-- /Header -->

@@ -12,7 +12,7 @@ import java.io.PrintWriter;
 /**
  * Servlet implementation class RoleServlet_
  */
-@WebServlet("/HelloDepartmentServlet")
+@WebServlet("/department")
 public class DepartmentServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 

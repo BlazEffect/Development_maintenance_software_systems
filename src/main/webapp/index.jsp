@@ -8,7 +8,7 @@ pageEncoding="UTF-8"%>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Bootstrap CSS -->
 <link rel="stylesheet" href="css/bootstrap.min.css">
-<title>Управление персоналом</title>
+<title>Управление персоналомУправление факультетами и кафедрами</title>
 </head>
 <body>
 <div class="container-fluid">
@@ -18,8 +18,8 @@ pageEncoding="UTF-8"%>
 <div class="list-group text-center py-3 px-3">
 <h2>Функции системы</h2>
 <ul class="list-group list-group-flush">
-<li class="list-group-item list-group-item-primary"><a href="#">Сотрудники</a>
-<li class="list-group-item list-group-item-info"><a href="#">Должности</a>
+<li class="list-group-item list-group-item-primary"><a href="/faculty">Факультеты</a>
+<li class="list-group-item list-group-item-info"><a href="/department">Кафедры</a>
 </ul>
 </div>
 <br><br>
