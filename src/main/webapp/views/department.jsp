@@ -45,16 +45,16 @@
 <td>${department.getHead()}</td>
 <td>${department.getPhone()}</td>
 <td>${department.getFaculty().getName()}</td>
-<td width="20"><a href="#" role="button"
+<td width="20"><a href='<c:url value="/editdepartment?id=${department.getId()}" />' role="button"
 class="btn btn-outline-primary">
 <img alt="Редактировать"
-src="images/icon-edit.png"></a>
-</td>
-<td width="20"><a href="#" role="button"
-class="btn btn-outline-primary">
-<img alt="Удалить"
-src="images/icon-delete.png"></a>
-</td>
+src="images/icon-edit.png"></a></td>
+<td width="20"><a href='<c:url value="/deletedepartment?id=${department.getId()}" />'
+role="button" class="btn btn-outline-primary">
+<img alt="Удалить" src="images/icon-delete.png"
+onclick="return confirm('Удалить кафедру с кодом:
+'+${role.getId()}+'?')">
+</a></td>
 </tr>
 </c:forEach>
 </tbody>

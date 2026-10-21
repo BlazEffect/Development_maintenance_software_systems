@@ -43,14 +43,16 @@ pageEncoding="UTF-8"%>
 <td>${faculty.getShortName()}</td>
 <td>${faculty.getDean()}</td>
 <td>${faculty.getPhone()}</td>
-<td width="20"><a href="#" role="button"
+<td width="20"><a href='<c:url value="/editfaculty?id=${faculty.getId()}" />' role="button"
 class="btn btn-outline-primary">
 <img alt="Редактировать"
 src="images/icon-edit.png"></a></td>
-<td width="20"><a href="#" role="button"
-class="btn btn-outline-primary">
-<img alt="Удалить"
-src="images/icon-delete.png"></a></td>
+<td width="20"><a href='<c:url value="/deletefaculty?id=${faculty.getId()}" />'
+role="button" class="btn btn-outline-primary">
+<img alt="Удалить" src="images/icon-delete.png"
+onclick="return confirm('Удалить факультет с кодом:
+'+${role.getId()}+'?')">
+</a></td>
 </tr>
 </c:forEach>
 </tbody>
