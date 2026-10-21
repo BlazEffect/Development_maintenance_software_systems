@@ -52,8 +52,7 @@ src="images/icon-edit.png"></a></td>
 <td width="20"><a href='<c:url value="/deletedepartment?id=${department.getId()}" />'
 role="button" class="btn btn-outline-primary">
 <img alt="Удалить" src="images/icon-delete.png"
-onclick="return confirm('Удалить кафедру с кодом:
-'+${role.getId()}+'?')">
+onclick="return confirm('Удалить кафедру с кодом:'+${department.getId()}+'?')">
 </a></td>
 </tr>
 </c:forEach>
